@@ -7,9 +7,9 @@ A Claude Code marketplace shipping one plugin, `skills`, that bundles ten cooper
 ## What you get
 
 - Five writing skills that produce durable artifacts — C# code, documentation, wiki pages, atomic notes, dated journal entries.
-- Four reviewing skills that walk a diff and write findings into `.findings/<slug>.md` — one for code, one for documentation, one for wiki pages, and `triaging-findings` for disposition.
+- Three reviewing skills that walk a diff and write findings into `.findings/<slug>.md` — one for code, one for documentation, one for wiki pages. Plus `triaging-findings`, which reads the queue and applies dispositions.
 - One integration skill, `managing-github-issues`, that fronts the `gh` CLI with dedup and template discipline.
-- Shared scripts under `plugins/skills/scripts/` (`changes.sh`, `report-finding.sh`, `list-findings.sh`, `query.sh`, `summarize.sh`) that the reviewer and triage skills compose against.
+- [Shared scripts](https://github.com/marklauter/claude/tree/main/plugins/skills/scripts) — `changes.sh`, `report-finding.sh`, `list-findings.sh`, `query.sh`, `summarize.sh` — that the reviewer and triage skills compose against.
 
 ## Where to go next
 
@@ -20,4 +20,4 @@ A Claude Code marketplace shipping one plugin, `skills`, that bundles ten cooper
 
 ## How the wiki cites source
 
-The source of truth is the sibling repo at `D:\claude\claude` (or the GitHub URL once published). Pages cite source as `plugins/skills/.../file:line` — the path is relative to that repo's root. When prose and source disagree, the source wins; open an issue or correct the page in the same change set.
+The source of truth is [marklauter/claude](https://github.com/marklauter/claude). Pages link production-code references — `SKILL.md` files, shared scripts, manifests — directly to GitHub. When prose and source disagree, the source wins; open an issue or correct the page in the same change set.
