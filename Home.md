@@ -1,6 +1,8 @@
-# msl.armory
-
 ![MSL Armory](https://raw.githubusercontent.com/marklauter/claude/main/images/msl.armory.small.png "MSL Armory")
+
+# claude plugin
+
+*Another weapon from the MSL Armory.*
 
 A Claude Code marketplace shipping one plugin, `skills`, that bundles ten cooperating skills for writing, reviewing, and tracking software-engineering artifacts. Hosting them in one sibling repo keeps the SKILL.md files in one place instead of copied across consumer repos.
 
