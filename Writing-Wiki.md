@@ -22,6 +22,22 @@ The Philosophy section layers nine wiki-shaped anchors onto the documentation sp
 
 Guidance covers section-triple recording, sidebar mechanics, source citation (`path:line`), per-page workflow, and terminology hygiene across pages (one canonical definition per domain term, linked from elsewhere). Validation defines the four-lens self-review (Structure, Line, Copy, Accuracy) and the writing loop.
 
+## Sibling-clone source layout
+
+The standard layout is sibling clones — when CWD is `{project}.wiki/`, the source repo is the sibling directory `{project}/` (strip the `.wiki` suffix from the wiki repo's name). The wiki at `marklauter/claude.wiki` and the source at `marklauter/claude` follow this convention; on disk they sit side by side as `{parent}/{project}/` and `{parent}/{project}.wiki/`. When neither layout applies and no source location is configured, the skill stops and asks rather than writing from memory.
+
+When the wiki lives inside the source repo instead (a `docs/` subdirectory or a self-hosted wiki engine), source paths resolve normally within the repo. The Accuracy-lens citation form is `(source: ../{project}/path/to/file:line)` for sibling-clone wikis and the bare in-repo `path:line` when wiki and source share a tree.
+
+## GitHub-wiki link mechanics
+
+When the wiki is a GitHub repository wiki (the `{project}.wiki` repo paired with `{project}`), link form follows GitHub's wiki renderer, not general markdown. The skill detects the host from a CWD ending in `.wiki`; wikis published through other engines resolve links differently, and existing pages are the signal.
+
+- Page links omit the `.md` extension: `[text](Page-Name)`, not `[text](Page-Name.md)`. Including `.md` renders as a broken link.
+- Page filenames use `Title-Case-With-Hyphens.md`. The link target is the basename without extension.
+- Heading anchors follow GitHub's slug transform — lowercase, spaces and punctuation to hyphens, leading hyphens stripped. `## Picking a Strategy` becomes `#picking-a-strategy`. Cross-page form is `[text](Page-Name#picking-a-strategy)`.
+- Links into the companion source repository use absolute GitHub URLs: `https://github.com/<owner>/<repo>/blob/<ref>/<path>#L42`. Relative `../` paths from the wiki repo do not resolve at render time. Prefer a tagged release or commit SHA for `<ref>` when stability matters; `main` is acceptable for living references.
+- `_Sidebar.md` and `Home.md` follow the same rules — entries are `[Page Name](Page-Name)` with no `.md`.
+
 ## Source
 
 - [`SKILL.md`](https://github.com/marklauter/claude/blob/main/plugins/skills/skills/writing-wiki/SKILL.md) — the canonical rubric.
